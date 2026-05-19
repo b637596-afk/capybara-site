@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🫏 Capybara Central - Interactive Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="logo">🫏 Capybara Central</h1>
+            <ul class="nav-links">
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#facts">Facts</a></li>
+                <li><a href="#game">Game</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Capybara Central</h1>
+            <p>The internet's favorite chill rodent! 🌊</p>
+            <button class="cta-button" onclick="document.getElementById('gallery').scrollIntoView({behavior: 'smooth'})">Explore Now</button>
+        </div>
+        <div class="hero-capybara">🫏</div>
+    </header>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="section-header">
+            <h2>📸 Capybara Gallery</h2>
+            <p class="section-subtitle">Click on any image to learn more</p>
+        </div>
+        <div class="gallery-container">
+            <div class="gallery-item" onclick="showCapybaraInfo('capybara1')">
+                <div class="photo-placeholder">🫏</div>
+                <div class="gallery-info">
+                    <h3>Swimming Champion</h3>
+                    <p>Master of the water</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="showCapybaraInfo('capybara2')">
+                <div class="photo-placeholder" style="background: linear-gradient(135deg, #8B7355 0%, #A0826D 100%);">🫏</div>
+                <div class="gallery-info">
+                    <h3>Forest Friend</h3>
+                    <p>Nature's gentle giant</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="showCapybaraInfo('capybara3')">
+                <div class="photo-placeholder" style="background: linear-gradient(135deg, #9E8B6F 0%, #B5A084 100%);">🫏</div>
+                <div class="gallery-info">
+                    <h3>Social Butterfly</h3>
+                    <p>Always in good company</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="showCapybaraInfo('capybara4')">
+                <div class="photo-placeholder" style="background: linear-gradient(135deg, #7A6B5D 0%, #95846F 100%);">🫏</div>
+                <div class="gallery-info">
+                    <h3>Chill Master</h3>
+                    <p>Relaxation expert</p>
+                </div>
+            </div>
+        </div>
+        <div id="info-modal" class="modal" onclick="closeModal()">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+                <div id="modal-body"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facts Section -->
+    <section id="facts" class="facts-section">
+        <div class="section-header">
+            <h2>🧠 Fascinating Facts</h2>
+            <p class="section-subtitle">Everything you need to know about capybaras</p>
+        </div>
+        <div class="facts-container">
+            <div class="fact-card">
+                <div class="fact-icon">📋</div>
+                <h3>Size</h3>
+                <p>The <strong>largest living rodents</strong> on Earth! Weighing up to 146 lbs with bodies perfectly designed for semi-aquatic life.</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🌍</div>
+                <h3>Habitat</h3>
+                <p>Native to South America, living near rivers and wetlands. They're <strong>incredible swimmers</strong> with eyes, ears, and nostrils on top of their heads!</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">👥</div>
+                <h3>Social Stars</h3>
+                <p>Live in groups of 10-20. Known for their <strong>calm, friendly demeanor</strong>. Other animals love hanging out on them!</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🍃</div>
+                <h3>Herbivores</h3>
+                <p>Munch on grasses and aquatic plants. A single capybara eats <strong>3.5 lbs of grass daily</strong>—basically professional grazers!</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">⏰</div>
+                <h3>Lifespan</h3>
+                <p>Live 8-10 years in the wild, up to 12+ in captivity. Crepuscular (active at dawn & dusk) to avoid midday heat.</p>
+            </div>
+            <div class="fact-card">
+                <div class="fact-icon">🦷</div>
+                <h3>Teeth Power</h3>
+                <p>Constantly growing teeth like all rodents. Perfect for chomping through tough vegetation. Never stops growing!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Game Section -->
+    <section id="game" class="game-section">
+        <div class="section-header">
+            <h2>🎮 Capybara Clicker Empire</h2>
+            <p class="section-subtitle">Build your capybara clicking empire!</p>
+        </div>
+        <div class="game-wrapper">
+            <div class="game-left">
+                <div class="game-stats-box">
+                    <div class="stat-item">
+                        <div class="stat-label">🏆 Score</div>
+                        <div id="score" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">⚡ Multiplier</div>
+                        <div id="multiplier" class="stat-value">1x</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">👆 Clicks</div>
+                        <div id="clicks" class="stat-value">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">🔥 Streak</div>
+                        <div id="streak" class="stat-value">0</div>
+                    </div>
+                </div>
+                <button class="reset-btn" onclick="resetGame()">🔄 Reset Game</button>
+            </div>
+
+            <div class="game-center">
+                <div class="click-zone">
+                    <button id="capybara-btn" class="capybara-btn" onclick="clickCapybara(event)">🫏</button>
+                    <p class="click-hint">Click the capybara!</p>
+                </div>
+                <div class="combo-display" id="combo-display"></div>
+            </div>
+
+            <div class="game-right">
+                <div class="upgrades-section">
+                    <h3>⭐ Upgrades</h3>
+                    <div class="upgrades-list">
+                        <button class="upgrade-btn" id="upgrade-1" onclick="buyUpgrade(0, 5, 1.5, 0)">
+                            <span class="upgrade-title">2x Multiplier</span>
+                            <span class="upgrade-cost">💰 5</span>
+                        </button>
+                        <button class="upgrade-btn" id="upgrade-2" onclick="buyUpgrade(1, 15, 2, 1)">
+                            <span class="upgrade-title">3x Multiplier</span>
+                            <span class="upgrade-cost">💰 15</span>
+                        </button>
+                        <button class="upgrade-btn" id="upgrade-3" onclick="buyUpgrade(2, 30, 3, 2)">
+                            <span class="upgrade-title">4x Multiplier</span>
+                            <span class="upgrade-cost">💰 30</span>
+                        </button>
+                        <button class="upgrade-btn" id="upgrade-4" onclick="buyUpgrade(3, 50, 5, 3)">
+                            <span class="upgrade-title">5x Multiplier</span>
+                            <span class="upgrade-cost">💰 50</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="power-ups-section">
+                    <h3>🌟 Power-Ups</h3>
+                    <div class="power-ups-list">
+                        <button class="power-up-btn" id="power-1" onclick="activatePowerUp('double')">
+                            <span class="power-up-emoji">✖️</span>
+                            <span class="power-up-name">Double Points</span>
+                            <span class="power-up-time">15s</span>
+                        </button>
+                        <button class="power-up-btn" id="power-2" onclick="activatePowerUp('frenzy')">
+                            <span class="power-up-emoji">⚡</span>
+                            <span class="power-up-name">Frenzy Mode</span>
+                            <span class="power-up-time">10s</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="game-message" class="game-message"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Made with ❤️ for capybara lovers • 🫏 Capybara Central 2025</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
